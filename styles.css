@@ -591,6 +591,46 @@ a.meta-item:hover {
     color: var(--text);
 }
 
+/* EDUCATION */
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.education-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.2s ease;
+}
+
+.education-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.education-degree {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.education-school {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.education-date {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
 /* PROJECTS */
 .projects-grid {
     display: grid;
@@ -683,7 +723,7 @@ a.meta-item:hover {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
-    max-width: 800px;
+    max-width: 560px;
     margin: 0 auto;
 }
 

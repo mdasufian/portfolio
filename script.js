@@ -17,7 +17,7 @@ themeToggle.addEventListener('click', () => {
     localStorage.setItem('theme', next);
 });
 
-const revealTargets = document.querySelectorAll('.timeline-item, .skill-card, .project-card, .stat-card, .contact-card');
+const revealTargets = document.querySelectorAll('.timeline-item, .skill-card, .project-card, .stat-card, .contact-card, .education-card');
 revealTargets.forEach(el => el.classList.add('reveal'));
 
 const observer = new IntersectionObserver((entries) => {

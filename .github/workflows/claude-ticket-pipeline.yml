@@ -1,0 +1,50 @@
+name: Claude Ticket Pipeline
+
+# Triggered by adding the "in-progress" label to an issue (e.g. when you move
+# its card to "In Progress" on the project board). Claude implements the
+# ticket on a new branch, self-reviews the diff, and opens a PR referencing
+# the issue. It does NOT merge — merging requires human review.
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  implement:
+    if: github.event.label.name == 'in-progress'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          label_trigger: "in-progress"
+          branch_prefix: "claude/"
+          prompt: |
+            Implement GitHub issue #${{ github.event.issue.number }} in ${{ github.repository }}: "${{ github.event.issue.title }}"
+
+            Issue body:
+            ${{ github.event.issue.body }}
+
+            Steps:
+            1. Create a new branch from main.
+            2. Implement exactly what the issue describes. No unrelated changes,
+               no refactors beyond what's needed, no new abstractions.
+            3. Review your own diff for correctness, simplicity, and consistency
+               with the existing codebase and conventions.
+            4. Commit and push the branch.
+            5. Open a pull request against main. Include "Closes #${{ github.event.issue.number }}"
+               in the PR body, and summarize what you implemented and why.
+            6. Do NOT merge the pull request. Leave it open — a human will review and merge it.
+          claude_args: |
+            --allowedTools "Read,Edit,Write,Bash,Grep,Glob"
